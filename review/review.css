@@ -269,7 +269,7 @@ body[data-theme="light"] .theme-toggle:hover {
 /* ── Main Content ── */
 .content {
   flex: 1;
-  padding: 36px 40px;
+  padding: 36px 40px 120px; /* bottom space keeps content clear of the floating music player */
   overflow-y: auto;
   background: var(--bg);
 }
@@ -1132,7 +1132,7 @@ body[data-theme="light"] .music-vol {
 }
 
 .music-track-select {
-  width: 132px;
+  width: 156px;
   height: 30px;
   background: rgba(15, 23, 42, 0.86);
   border: 1px solid rgba(99, 102, 241, 0.32);
@@ -3119,9 +3119,9 @@ body[data-theme="light"] .tag-pill {
 .gate-tag-filter-row {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 10px;
-  margin-bottom: 14px;
+  margin: 16px 0 14px;
   font-size: 13px;
   color: var(--text-sub);
 }
@@ -3434,3 +3434,23 @@ body[data-theme="light"] .tag-pill {
   color: var(--text-muted);
 }
 
+
+/* ══ Keyboard focus (shared) ══ */
+.nav-links li:focus-visible,
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input[type="checkbox"]:focus-visible,
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--indigo-soft);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

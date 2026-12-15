@@ -31,7 +31,7 @@
 
     <!-- Page navigation -->
     <div class="nav-group" id="nav-group">
-      <button class="tool-btn icon-only" id="btn-prev" title="Previous page" disabled>◀</button>
+      <button class="tool-btn icon-only" id="btn-prev" title="Previous page" aria-label="Previous page" disabled>◀</button>
 
       <div class="page-indicator">
         <input class="page-input" id="page-input" type="number" min="1" value="1" title="Go to page">
@@ -39,16 +39,16 @@
         <span id="total-pages" style="color:var(--text-muted);font-weight:600;">—</span>
       </div>
 
-      <button class="tool-btn icon-only" id="btn-next" title="Next page" disabled>▶</button>
+      <button class="tool-btn icon-only" id="btn-next" title="Next page" aria-label="Next page" disabled>▶</button>
     </div>
 
     <div class="toolbar-divider"></div>
 
     <!-- Zoom -->
     <div class="zoom-group" id="zoom-group">
-      <button class="tool-btn icon-only" id="btn-zoom-out" title="Zoom out (-)" disabled>−</button>
+      <button class="tool-btn icon-only" id="btn-zoom-out" title="Zoom out (-)" aria-label="Zoom out" disabled>−</button>
       <span class="zoom-display" id="zoom-display">Fit</span>
-      <button class="tool-btn icon-only" id="btn-zoom-in"  title="Zoom in (+)"  disabled>+</button>
+      <button class="tool-btn icon-only" id="btn-zoom-in"  title="Zoom in (+)" aria-label="Zoom in"  disabled>+</button>
       <select class="zoom-select" id="zoom-select" title="Zoom preset" disabled>
         <option value="" disabled selected hidden>Zoom</option>
         <option value="fit">Fit Width</option>
@@ -65,7 +65,7 @@
     <div class="toolbar-divider"></div>
 
     <!-- Music toggle -->
-    <button class="tool-btn icon-only" id="btn-music" title="Toggle background music" style="display: none;">🎵</button>
+    <button class="tool-btn icon-only" id="btn-music" title="Toggle background music" aria-label="Toggle background music" style="display: none;">🎵</button>
     <select class="music-select" id="music-select" title="Choose background music"></select>
 
     <div class="toolbar-divider"></div>
@@ -109,7 +109,7 @@
 
 <!-- ══ ERROR BANNER ══ -->
 <div class="error-banner" id="error-banner" role="alert">
-  <button class="error-banner-close" id="error-banner-close" title="Dismiss">✕</button>
+  <button class="error-banner-close" id="error-banner-close" title="Dismiss" aria-label="Dismiss error">✕</button>
   <div class="error-banner-title">⚠ <span id="error-title">Could not load PDF</span></div>
   <div class="error-banner-body" id="error-body"></div>
 </div>

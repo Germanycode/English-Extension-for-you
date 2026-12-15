@@ -327,6 +327,13 @@ function initMusicPlayer() {
 function setupNavigation() {
   const navItems = document.querySelectorAll('.nav-links li');
   navItems.forEach(item => {
+    // Keyboard support: nav items are <li> elements, so activate them on Enter/Space too.
+    item.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        item.click();
+      }
+    });
     item.addEventListener('click', (e) => {
       navItems.forEach(n => n.classList.remove('active'));
       e.currentTarget.classList.add('active');
@@ -353,7 +360,10 @@ function switchView(viewId) {
 
   // Sync nav highlight
   document.querySelectorAll('.nav-links li').forEach(n => {
-    n.classList.toggle('active', n.getAttribute('data-target') === viewId);
+    const isActive = n.getAttribute('data-target') === viewId;
+    n.classList.toggle('active', isActive);
+    if (isActive) n.setAttribute('aria-current', 'page');
+    else n.removeAttribute('aria-current');
   });
 
   if (viewId !== 'review-view') stopReviewSessionTimer();
