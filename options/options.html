@@ -21,30 +21,36 @@
       </div>
 
       <div class="form-group">
-        <label>App Icon</label>
+        <label for="iconUpload">App Icon</label>
         <div class="icon-upload-row">
           <img id="iconPreview" src="../assets/icons/icon128.png" alt="App icon preview" class="icon-preview">
-          <label for="iconUpload" class="btn secondary">📁 Choose Image</label>
-          <input type="file" id="iconUpload" accept="image/*" style="display:none">
+          <label for="iconUpload" class="btn secondary file-btn">📁 Choose Image</label>
+          <input type="file" id="iconUpload" class="visually-hidden" accept="image/*">
         </div>
         <p class="help-text">Pick any square image (PNG or JPG). It will appear in the extension popup.</p>
       </div>
 
-      <button id="savePersonalize" class="btn primary">Save Personalization</button>
-      <span id="personalizeStatus" class="status-msg"></span>
+      <div class="actions-row">
+        <button type="button" id="savePersonalize" class="btn primary">Save Personalization</button>
+        <span id="personalizeStatus" class="status-msg" role="status" aria-live="polite"></span>
+      </div>
     </div>
 
     <div class="card">
-      <h2>Translation API Setup</h2>
+      <section class="card-section">
+      <h2>🌐 Translation API Setup</h2>
       <p>Google Cloud Translation is optional. If no key is saved, translations use the free Google Translate endpoint.</p>
       
       <div class="form-group">
         <label for="googleApiKey">Google Translate API Key (Optional)</label>
         <input type="password" id="googleApiKey" placeholder="Leave blank to use the free fallback">
-        <p class="help-text">Get your API key from <a href="https://console.cloud.google.com/apis/library/translate.googleapis.com" target="_blank">Google Cloud Console</a>.</p>
+        <p class="help-text">Get your API key from <a href="https://console.cloud.google.com/apis/library/translate.googleapis.com" target="_blank" rel="noopener noreferrer">Google Cloud Console</a>.</p>
       </div>
 
-      <h2>Free Pronunciation Voice</h2>
+      </section>
+
+      <section class="card-section">
+      <h2>🔊 Free Pronunciation Voice</h2>
       <p>Choose an English voice installed in Chrome or Windows. Voices labelled Natural or Online usually sound more native; availability depends on your device.</p>
       <div class="form-group">
         <label for="preferredTtsVoice">English voice</label>
@@ -54,30 +60,40 @@
         <p id="ttsVoiceHelp" class="help-text">Use “Automatic” to let Chrome choose. Install an English Natural/Online voice in Windows to improve free playback quality.</p>
       </div>
 
-      <h2>Story Generator Setup</h2>
+      </section>
+
+      <section class="card-section">
+      <h2>✨ Story Generator Setup</h2>
       <p>We use Gemini API to generate funny stories using your vocabulary.</p>
       <div class="form-group">
         <label for="geminiApiKey">Gemini API Key</label>
         <input type="password" id="geminiApiKey" placeholder="Enter your Gemini API key here">
-        <p class="help-text">Get your API key from <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a>.</p>
+        <p class="help-text">Get your API key from <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.</p>
       </div>
 
-      <h2>Image Setup</h2>
+      </section>
+
+      <section class="card-section">
+      <h2>🖼️ Image Setup</h2>
       <p>We use Unsplash to find high-quality images for your vocabulary words.</p>
       <div class="form-group">
         <label for="unsplashAccessKey">Unsplash Access Key (Optional)</label>
         <input type="password" id="unsplashAccessKey" placeholder="Leave blank to use Pixabay fallback">
-        <p class="help-text">Get a free developer key from <a href="https://unsplash.com/developers" target="_blank">Unsplash Developers</a>.</p>
+        <p class="help-text">Get a free developer key from <a href="https://unsplash.com/developers" target="_blank" rel="noopener noreferrer">Unsplash Developers</a>.</p>
       </div>
 
       <div class="form-group">
         <label for="pixabayApiKey">Pixabay API Key (Optional)</label>
         <input type="password" id="pixabayApiKey" placeholder="Leave blank to use default built-in key">
-        <p class="help-text">Get a free key from <a href="https://pixabay.com/api/docs/" target="_blank">Pixabay API</a>.</p>
+        <p class="help-text">Get a free key from <a href="https://pixabay.com/api/docs/" target="_blank" rel="noopener noreferrer">Pixabay API</a>.</p>
       </div>
 
-      <button id="saveBtn" class="btn primary">Save Settings</button>
-      <span id="status" class="status-msg"></span>
+      </section>
+
+      <div class="actions-row">
+        <button type="button" id="saveBtn" class="btn primary">Save Settings</button>
+        <span id="status" class="status-msg" role="status" aria-live="polite"></span>
+      </div>
     </div>
 
   </div>

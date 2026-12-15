@@ -174,3 +174,44 @@ select {
   border: 2px solid var(--border);
   background: #F3F4F6;
 }
+
+/* ── Layout & accessibility refinements ── */
+.card-section + .card-section {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 4px;
+}
+
+.actions-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.actions-row .status-msg {
+  margin-left: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.btn:focus-visible,
+a:focus-visible,
+.icon-upload-row:has(#iconUpload:focus-visible) .file-btn {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+label.btn {
+  margin-bottom: 0;
+}
