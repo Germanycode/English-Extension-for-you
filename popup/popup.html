@@ -16,7 +16,33 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background: #0f0f1a;
       color: #e2e8f0;
-      overflow: hidden;
+      overflow-x: hidden;
+    }
+
+    /* ── Shared accessibility helpers ── */
+    button:focus-visible,
+    a:focus-visible,
+    .tab-btn:focus-visible {
+      outline: 2px solid #a5b4fc;
+      outline-offset: 2px;
+    }
+    .translator-input:focus-visible,
+    .qt-input:focus-visible {
+      outline: none;
+    }
+    .ll-spin {
+      display: inline-block;
+      animation: ll-spin 0.8s linear infinite;
+    }
+    @keyframes ll-spin {
+      to { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     /* ── Tabs ── */
@@ -30,7 +56,7 @@
       padding: 10px 0;
       background: transparent;
       border: none;
-      color: #64748b;
+      color: #8391a7;
       font-size: 12px;
       font-weight: 600;
       font-family: inherit;
@@ -65,6 +91,8 @@
       gap: 12px;
     }
     .translator-label {
+      display: block;
+      margin-bottom: 6px;
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.6px;
@@ -92,7 +120,7 @@
       background: rgba(251,146,60,0.2);
       color: #fdba74;
     }
-    .arrow-icon { color: #475569; font-size: 14px; }
+    .arrow-icon { color: #7c8aa3; font-size: 14px; }
     .translator-input {
       width: 100%;
       min-height: 90px;
@@ -108,7 +136,7 @@
       outline: none;
       transition: border-color 0.2s;
     }
-    .translator-input::placeholder { color: #475569; }
+    .translator-input::placeholder { color: #7c8aa3; }
     .translator-input:focus { border-color: rgba(99,102,241,0.6); }
     .translator-result {
       background: #1a1a2e;
@@ -132,7 +160,7 @@
     }
     .char-counter {
       font-size: 10px;
-      color: #475569;
+      color: #7c8aa3;
       text-align: right;
       margin-top: -6px;
     }
@@ -347,7 +375,7 @@
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .qt-input::placeholder { color: #475569; }
+    .qt-input::placeholder { color: #7c8aa3; }
     .qt-input:focus {
       border-color: rgba(99,102,241,0.6);
       box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
@@ -504,7 +532,7 @@
       color: #fdba74;
     }
     .qt-meaning-text.loading {
-      color: #475569;
+      color: #7c8aa3;
       font-style: italic;
     }
     .qt-meaning-text.error {
@@ -551,7 +579,7 @@
 
     .qt-idle-hint {
       font-size: 12px;
-      color: #475569;
+      color: #7c8aa3;
       text-align: center;
       padding: 6px 0;
     }
@@ -685,17 +713,17 @@
   </div>
 
   <!-- Tabs -->
-  <div class="tabs">
-    <button class="tab-btn active" id="tab-home" data-tab="panel-home">
-      <span>🏠</span> Home
+  <div class="tabs" role="tablist" aria-label="Popup sections">
+    <button type="button" class="tab-btn active" id="tab-home" data-tab="panel-home" role="tab" aria-selected="true" aria-controls="panel-home">
+      <span aria-hidden="true">🏠</span> Home
     </button>
-    <button class="tab-btn" id="tab-translate" data-tab="panel-translate">
-      <span>🌐</span> Translate
+    <button type="button" class="tab-btn" id="tab-translate" data-tab="panel-translate" role="tab" aria-selected="false" aria-controls="panel-translate">
+      <span aria-hidden="true">🌐</span> Translate
     </button>
   </div>
 
   <!-- ══ HOME PANEL ══ -->
-  <div class="tab-panel active" id="panel-home">
+  <div class="tab-panel active" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
     <div class="body">
       <!-- Stats -->
       <div class="stats-row">
@@ -726,14 +754,14 @@
       <div class="quick-translate-card">
         <div class="qt-label">🔍 Quick Translate</div>
         <div class="qt-input-row">
-          <input type="text" id="qt-word-input" class="qt-input" placeholder="Type a word to translate…" spellcheck="false" autocomplete="off" />
-          <button id="qt-search-btn" class="qt-search-btn" title="Translate">🔎</button>
+          <input type="text" id="qt-word-input" class="qt-input" aria-label="Word to translate" placeholder="Type a word to translate…" spellcheck="false" autocomplete="off" />
+          <button type="button" id="qt-search-btn" class="qt-search-btn" title="Translate" aria-label="Translate word">🔎</button>
         </div>
-        <div id="qt-result" class="qt-result">
+        <div id="qt-result" class="qt-result" aria-live="polite">
           <div id="qt-word-heading" class="qt-word-heading"></div>
           <div id="qt-pronunciation-row" class="qt-pronunciation-row" style="display:none">
-            <button id="qt-speak-btn" class="qt-speak-btn" title="Listen to pronunciation">🔊</button>
-            <button id="qt-accent-toggle" class="qt-accent-toggle" title="Switch Accent">US</button>
+            <button type="button" id="qt-speak-btn" class="qt-speak-btn" title="Listen to pronunciation" aria-label="Listen to pronunciation">🔊</button>
+            <button type="button" id="qt-accent-toggle" class="qt-accent-toggle" title="Switch accent (US / UK)" aria-label="Switch accent (US / UK)">US</button>
             <span id="qt-phonetic" class="qt-phonetic"></span>
           </div>
           <div class="qt-meaning-row">
@@ -744,7 +772,7 @@
             <span class="lang-badge vi">VI</span>
             <span id="qt-vi-meaning" class="qt-meaning-text loading">Translating…</span>
           </div>
-          <button id="qt-add-btn" class="qt-add-btn" style="display:none">
+          <button type="button" id="qt-add-btn" class="qt-add-btn" style="display:none">
             <span>+</span> Add to Vocab
           </button>
         </div>
@@ -755,18 +783,18 @@
     <div class="divider"></div>
 
     <div class="footer">
-      <button id="open-review" class="btn btn-primary">
+      <button type="button" id="open-review" class="btn btn-primary">
         <span class="btn-icon">🎯</span>
         Open Vocab &amp; Review
       </button>
 
       <!-- PDF Viewer button -->
-      <button id="open-pdf-btn" class="btn btn-pdf">
+      <button type="button" id="open-pdf-btn" class="btn btn-pdf">
         <span class="btn-icon">📄</span>
         Open PDF in Viewer
       </button>
 
-      <button id="open-options" class="btn btn-outline">
+      <button type="button" id="open-options" class="btn btn-outline">
         <span class="btn-icon">⚙️</span>
         Settings
       </button>
@@ -774,7 +802,7 @@
   </div>
 
   <!-- ══ TRANSLATE PANEL ══ -->
-  <div class="tab-panel" id="panel-translate">
+  <div class="tab-panel" id="panel-translate" role="tabpanel" aria-labelledby="tab-translate">
     <div class="translator-body">
       <div class="lang-direction">
         <span class="lang-pill en">🇬🇧 English</span>
@@ -783,7 +811,7 @@
       </div>
 
       <div>
-        <div class="translator-label">Enter sentence</div>
+        <label class="translator-label" for="sentence-input">Enter sentence</label>
         <textarea
           id="sentence-input"
           class="translator-input"
@@ -791,22 +819,22 @@
           maxlength="500"
           spellcheck="false"
         ></textarea>
-        <div class="char-counter"><span id="char-count">0</span> / 500</div>
+        <div class="char-counter" aria-live="polite"><span id="char-count">0</span> / 500</div>
       </div>
 
-      <button id="translate-btn" class="btn btn-translate">
+      <button type="button" id="translate-btn" class="btn btn-translate">
         <span>🌐</span> Translate Sentence
       </button>
 
       <div>
         <div class="translator-label">Vietnamese translation</div>
-        <div id="translation-result" class="translator-result">
+        <div id="translation-result" class="translator-result" aria-live="polite">
           Translation will appear here…
         </div>
       </div>
 
       <div class="copy-row">
-        <button id="copy-btn" class="btn-copy" style="display:none">
+        <button type="button" id="copy-btn" class="btn-copy" style="display:none">
           <span>📋</span> Copy
         </button>
       </div>
